@@ -1,5 +1,3 @@
----
-
 **Behavioral Cloning Project**
 
 The goals / steps of this project are the following:
@@ -60,9 +58,9 @@ My model contains a single dropout layer, having a value of 0.5. This layer was 
 
 
 #### Augmenting the data: 
-I did not used the provided udacity data set. Instead I used the simulator to collect my data. My approach to collecting this data was perform alot of sharp left and right turns. I believe doing emphasized the importance of not running off the road. 
+I did not used the provided Udacity data set. Instead I used the simulator to collect my data. My approach to collecting this data was perform a lot of sharp left and right turns. I believe doing emphasized the importance of not running off the road. 
 
-I first tried to train the model with a lot of augmented data. All of these attempts were unsuccessfull. Eventually in dispair I tried the training the model with small amount of data, collected as described above. I also only use the center image(because who really drives with 3 cameras). 
+I first tried to train the model with a lot of augmented data. All of these attempts were unsuccessful. Eventually in dispair I tried the training the model with a small amount of data, collected as described above. I also only use the center image(because who really drives with 3 cameras). 
 
 It worked. You can see the video of the result here : [video](https://github.com/LeotisBuchanan/udacity_behavior_cloning/blob/track-one-model-generation-feature/run1.mp4?raw=true)
 
@@ -107,15 +105,9 @@ The final model architecture (model.py lines 21-37) consisted of a convolution n
 * dense_4 (Dense)              (None, 1)                 11
 
 
-
-
 #### Creation of the Training Set & Training Process
 
-In collecting the data, Instead of trying to cokTo capture good driving behavior, I first recorded two laps on track one using center lane driving. Here is an example image of center lane driving:
-
-![alt text][image2]
-
-My approach to recording the training data was to drive in such manner that the car is always recovering from left or right. I only did this for Track1
+In collecting the data, Instead of trying to to capture good driving behavior, I drove the emphasize staying on the road and avoiding running of the road. I recorded 3 laps, using this approach. 
 
 Originally I augmented the data, so that I add 84,000 points. My model took almost a  week to train on my mac book pro. Unfortunate the resulting model did not complete the track. 
 
