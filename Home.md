@@ -89,7 +89,7 @@ The overall strategy for deriving a model architecture was to review all the mod
 
 I then settled on a cnn similar to the nvidia architecture. I thought this model would be appropriate because it as been used successfully by many others.
 
-First I tried using all 3 images, this did not work very well for me.
+First I tried using all 3 images, this did not work very well for me. So I only used the center image. 
 
 #### Final Model Architecture
 
@@ -111,29 +111,19 @@ The final model architecture (model.py lines 21-37) consisted of a convolution n
 
 #### Creation of the Training Set & Training Process
 
-To capture good driving behavior, I first recorded two laps on track one using center lane driving. Here is an example image of center lane driving:
+In collecting the data, Instead of trying to cokTo capture good driving behavior, I first recorded two laps on track one using center lane driving. Here is an example image of center lane driving:
 
 ![alt text][image2]
 
-I then recorded the vehicle recovering from the left side and right sides of the road back to center so that the vehicle would learn to .... These images show what a recovery looks like starting from ... :
+My approach to recording the training data was to drive in such manner that the car is always recovering from left or right. I only did this for Track1
 
-![alt text][image3]
-![alt text][image4]
-![alt text][image5]
+Originally I augmented the data, so that I add 84,000 points. My model took almost a  week to train on my mac book pro. Unfortunate the resulting model did not complete the track. 
 
-Then I repeated this process on track two in order to get more data points.
+I then decided not to reduce my training set and not augment the images. This approach worked. 
 
-To augment the data sat, I also flipped images and angles thinking that this would ... For example, here is an image that has then been flipped:
+After the collection process, I had 22914 data points. I then preprocessed this data by cropping the top and bottom of the image to remove the irrelevant parts of the image. 
 
-![alt text][image6]
-![alt text][image7]
+I used 20% of the data for validation and 80% for testing. The data was shuffled after each epoch.
 
-Etc ....
-
-After the collection process, I had X number of data points. I then preprocessed this data by ...
-
-
-I finally randomly shuffled the data set and put Y% of the data into a validation set.
-
-I used this training data for training the model. The validation set helped determine if the model was over or under fitting. The ideal number of epochs was Z as evidenced by ... I used an adam optimizer so that manually training the learning rate wasn't necessary.
+I used this training data for training the model. The validation set helped determine if the model was over or under fitting. I tried 5 epochs initially, but the model validation and training accuracy was only 52%.After I increase the epochs to 10. I achieved an accuracy of 62%. 
 
