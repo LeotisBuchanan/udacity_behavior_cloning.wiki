@@ -83,29 +83,33 @@ I spent hours gathering training data, recovering from left, recovering from rig
 
 ### Model Architecture and Training Strategy
 
-#### 1. Solution Design Approach
+#### Solution Design Approach
 
-The overall strategy for deriving a model architecture was to ...
+The overall strategy for deriving a model architecture was to review all the model architectures that have been used by my peers to successfully solve this problem. I then experimented with them to see which performed better. For me they all performed poorly. I guess something was wrong with my approach or with my data. 
 
-My first step was to use a convolution neural network model similar to the ... I thought this model might be appropriate because ...
+I then settled on a cnn similar to the nvidia architecture. I thought this model would be appropriate because it as been used successfully by many others.
 
-In order to gauge how well the model was working, I split my image and steering angle data into a training and validation set. I found that my first model had a low mean squared error on the training set but a high mean squared error on the validation set. This implied that the model was overfitting.
+First I tried using all 3 images, this did not work very well for me.
 
-To combat the overfitting, I modified the model so that ...
+#### Final Model Architecture
 
-Then I ...
+The final model architecture (model.py lines 21-37) consisted of a convolution neural network with the following layers and layer sizes:
 
-The final step was to run the simulator to see how well the car was driving around track one. There were a few spots where the vehicle fell off the track... to improve the driving behavior in these cases, I ....
+* conv2d_2 (Conv2D)            (None, 20, 77, 36)        21636
+* conv2d_3 (Conv2D)            (None, 16, 73, 48)        43248
+* conv2d_4 (Conv2D)            (None, 14, 71, 64)        27712
+* conv2d_5 (Conv2D)            (None, 12, 69, 64)        36928
+* dropout_1 (Dropout)          (None, 12, 69, 64)        0
+* flatten_1 (Flatten)          (None, 52992)             0
+* dense_1 (Dense)              (None, 100)               5299300
+* dense_2 (Dense)              (None, 50)                5050
+* dense_3 (Dense)              (None, 10)                510
+* dense_4 (Dense)              (None, 1)                 11
 
-At the end of the process, the vehicle is able to drive autonomously around the track without leaving the road.
-
-####2. Final Model Architecture
-
-The final model architecture (model.py lines 18-24) consisted of a convolution neural network with the following layers and layer sizes ...
 
 
 
-####3. Creation of the Training Set & Training Process
+#### Creation of the Training Set & Training Process
 
 To capture good driving behavior, I first recorded two laps on track one using center lane driving. Here is an example image of center lane driving:
 
