@@ -17,10 +17,12 @@ My project includes the following files:
 * model.py containing the script to create and train the model
 * drive.py for driving the car in autonomous mode
 * model.h5 containing a trained convolution neural network
-* writeup_report.md or writeup_report.pdf summarizing the results
+* run1.mp4 video of results
+* writeup_report.md summarizing the results
 
 ####  Submission includes functional code
 Using the Udacity provided simulator and my drive.py file, the car can be driven autonomously around the track by executing
+
 ```sh
 python drive.py models/track1/model.h5
 ```
@@ -52,7 +54,7 @@ As seen in the implementation relu layers to introduce nonlinearity after all co
 
 
 
-####2. Attempts to reduce overfitting in the model
+#### Attempts to reduce overfitting in the model
 
 My model contains a single dropout layer, having a value of 0.5. This layer was introduced when I noticed that the train model was performing better on the training data than on the validation data. This is often an indication that the model is overfitting. Thus I added a dropout layer to reduce this overfitting.
 
@@ -62,20 +64,21 @@ I did not used the provided udacity data set. Instead I used the simulator to co
 
 I first tried to train the model with a lot of augmented data. All of these attempts were unsuccessfull. Eventually in dispair I tried the training the model with small amount of data, collected as described above. I also only use the center image(because who really drives with 3 cameras). 
 
-It worked. You can see the video of the result here : <insert video>
+It worked. You can see the video of the result here : [video](https://github.com/LeotisBuchanan/udacity_behavior_cloning/blob/track-one-model-generation-feature/run1.mp4?raw=true)
 
 ####3. Model parameter tuning
 
 My approach to parameter tuning was as follows:
-- Implement an existing architecture.
--  observer it performance on the track
-- based on the performance I would adjust model parameters(dropout %, convolutional filter size etc)
 
-The model used an adam optimizer, so the learning rate was not tuned manually (model.py line 25).
+Initially I implemented the nvidia architecture. I then trained a few models using data I had collected from each track. They all failed to complete the track. First I tried improving my augmentation pipeline. But this only increase my training time to days. When the car failed to complete the track I change from ELU to RELU, I also increased the amount of conv2d layers. Not of this worked. I collected more data, played with the filter sizes, add max pooling etc. 
 
-####4. Appropriate training data
+After a few weeks trying to get this to work, I decided to try a simple network and no data augmentation. I also decided to try data from track1 first. I also decided to only use the center camera. After doing this and retraining the model. It work!!. At this point I still do not understand why. 
 
-I spent hours gathering trainig data, recovering from left, recovering from right etc. Augmenting the data etc. Then I decided to just try using only the center camera. I also decided to drive in such away that my training data contain a lot of recovering from left and right.
+I used the standard adam optimiser with mse for loss metrics. As a result I did not have to tune the learning rate manually.
+
+#### Appropriate training data
+
+I spent hours gathering training data, recovering from left, recovering from right etc. Augmenting the data etc. Then I decided to just try using only the center camera. I also decided to drive in such away that my training data contain a lot of recovering from left and right.
 
 
 ### Model Architecture and Training Strategy
